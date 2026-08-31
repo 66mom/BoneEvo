@@ -1,0 +1,8 @@
+predictor	version_build	delivery	license_or_terms	scope	status
+CADD	v1.7 / GRCh38	official exact-SNV lookup	FREE_NON_COMMERCIAL_APPLICATIONS	3900 SNVs	ACQUIRED
+phyloP100way	UCSC hg38; dataTime 2015-05-08T16:02:02	official UCSC REST exact interval	UCSC_FREELY_AVAILABLE_FOR_PUBLIC_USE	exact-base SNV primary; deletion interval and insertion anchor secondary	ACQUIRED
+AlphaMissense	v3 / hg38 GENCODE v32 canonical	official HTTPS file	CC-BY-NC-SA-4.0 file-embedded notice	complete-case canonical missense only; no imputation	ACQUIRED
+SIFT	deposited TARGET-OS annotation; package header Genome Nexus 1.0.2 / mskcc; exact SIFT/VEP/database release not exposed	open cBioPortal TARGET-OS MAF prediction(score) field	source repository terms; no independent redistribution claim	missense only; per deposited record; no transcript remapping or imputation; syntactically valid low-confidence labels retained	SOURCE_ANNOTATION_QUALIFIED
+PolyPhen-2	deposited TARGET-OS annotation; package header Genome Nexus 1.0.2 / mskcc; exact PolyPhen-2/VEP/database release not exposed	open cBioPortal TARGET-OS MAF prediction(score) field	source repository terms; no independent redistribution claim	missense only; per deposited record; no transcript remapping or imputation; two unknown(0) records retained	SOURCE_ANNOTATION_QUALIFIED
+SpliceAI	v1.3.1 precomputed / GRCh38	official files required BaseSpace access	FREE_ACADEMIC_AND_NOT_FOR_PROFIT_USE	115 splice-related variants	NOT_ACQUIRED_LOGIN_REQUIRED; 0/115
+PRIMARY_NON_SPLICE_SNV_DENOMINATOR	3900 accepted SNVs - 107 SPLICE_SNV records = 3793	deterministic membership-ledger flow	NOT_APPLICABLE_DERIVED_COUNT	primary CADD/phyloP pooled benchmark and patient-level evaluation model-entry backbone	PREDEFINED_DENOMINATOR

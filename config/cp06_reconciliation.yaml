@@ -1,0 +1,146 @@
+schema_version: boneevo.cp06.reconciliation-config.v1
+freeze_date: '2026-08-27'
+protocol:
+  source_path: NOT_REDISTRIBUTED_PUBLIC_RELEASE
+  sha256: 2ab25a0895b099fde259d3b5ebb18058325a33a183b508ec34c1d38603ab3134
+initial_decision: FAIL_LOCAL_REANALYSIS_REQUIRED
+initial_cp07_status: NO_GO_PENDING_LOCAL_P0_CLOSEOUT
+expected_denominators:
+  cp02a_admitted: 4091
+  cp02a_explicit_exclusions: 2
+  cp02a_context_pass: 4089
+  cp05_snv: 3900
+  cp05b_nonsnv: 189
+  cp06_final: 4089
+  cp06_primary_nonsplice_snv: 3793
+  cp06_splice_guarded_total: 115
+inputs:
+  cp02a_manifest:
+    path: data/manifests/cp02a_variant_readiness.json
+    sha256: e4223622d3fb79df07c23172151313d67d75664fd9cfcde4eca587b6947c0a94
+  cp02a_normalized_variants:
+    path: data/interim/cp02a_variant_readiness/normalized_variants.tsv.gz
+    sha256: 37a4df658701e56b023ab4db0ae4db1d3e502365f9ccd2c21c1ef6d9e92d0870
+  cp02a_context_qc:
+    path: data/interim/cp02a_variant_readiness/context_qc.jsonl.gz
+    sha256: fd145cfd539a348abdf7d14a2a87e4bd32f057ab100eae041b17e5fc4411889a
+  cp02a_variant_occurrences:
+    path: data/interim/cp02a_variant_readiness/variant_occurrences.tsv.gz
+    sha256: 2e65649ea6efb6fb3b2f938e4759e8321a15635ca0aee7820bb9703e0fdcfcec
+  cp02a_scope_decision:
+    path: reports/checkpoints/CP02A_variant_readiness_scope_decision.json
+    sha256: ca4bbabde9fcbf0686d8dd18c856ea929e92aebec827d6f41f2b48fd6429d7b0
+  cp05_acceptance_manifest:
+    path: data/interim/cp05_5_scoring_integrity_v1/final_acceptance_manifest.json
+    sha256: ad375da14172a98dec59175f5e1290c5ef8c3da111ec066f12d3699e1c22590b
+  cp05_local_mapping:
+    path: data/interim/cp05_evo2_full_scoring_v1/prepared/local_mapping.jsonl.gz
+    sha256: 9d9f23ecfd4ac953b6431ada497e36b6f8f18773eca1c58a1ad33cc97e5ddb62
+  cp05_results:
+    path: data/interim/cp05_evo2_full_scoring_v1/remote_results/closure-20260826T023644+0800/run/cp05_formal7b_full_results.json
+    sha256: 1d7581f1e002508e86b945693560a604d824e05a53955958fa19a00b84b347df
+  cp05b_manifest:
+    path: data/manifests/cp05b_nonsnv_formal.json
+    sha256: 1e279a8f22345529e34dd01b14741e78703dd622f7f46e941e639f2ad30b877b
+  cp05b_variant_scores:
+    path: results/tables/cp05b_variant_scores.tsv.gz
+    sha256: 8e674a799b7dee24c2a9782aaa5ccef208f75daa4508e5ababac408e7d833f21
+  cp06_analysis_manifest:
+    path: results/tables/cp06_analysis_manifest.json
+    sha256: 12da4876a611ba106edc3a13d27397d1b837f7e69980a9b2fac615ff86abd1d1
+  cp06_closeout_acceptance_manifest:
+    path: reports/checkpoints/CP06_closeout/final_acceptance_manifest.json
+    sha256: b215b858f02f2d28ad5e4b1b12225e93d29e5e958068eaffcb70d58ecd8b4789
+  cp06_variant_matrix:
+    path: results/tables/variant_predictor_matrix.tsv.gz
+    sha256: deee2d3e8a1d9d9e8a35a5df64c498ba4edb9c5d797ffbdcb2de54f387926b40
+  cp06_symmetric_benchmark:
+    path: results/tables/cp06_symmetric_within_class_benchmark.tsv
+    sha256: 75c5e4eb0df893b2b01438936f6caba9bd5103472999084058be4c227f494b6e
+  cp06_discordant_unique_variants:
+    path: results/tables/cp06_discordant_unique_variants.tsv.gz
+    sha256: b510cd0f1a255fc026060b0f527e90317a45957d83ba9c37ef77e2d55d175736
+  cp06_outcome_blind_candidate_rule:
+    path: data/manifests/cp06_outcome_blind_candidate_rule.json
+    sha256: a274bcef7c0467dadfa6571c34ab0cb9f5e2db26d3d18230d248f4ae9ccb7d3f
+legacy_reported_exclusions:
+  - rendered_uid: 1:22271552:C:A
+    rendered_reason: unsupported long REF
+    resolution: REPORTING_TYPO_ONLY
+  - rendered_uid: 21:43104346:C:T
+    rendered_reason: Evo2 RC_FAIL
+    resolution: REPORTING_TYPO_ONLY
+allowed_exclusion_resolutions:
+  - TRUE_FROZEN_EXCLUSION
+  - REPORTING_TYPO_ONLY
+  - UID_RENDERING_ERROR
+  - JOIN_ERROR_LOCAL_REANALYSIS_REQUIRED
+  - COHORT_CHANGE_REQUIRING_REANALYSIS
+guards:
+  cp07_started: false
+  outcome_linked_data_inspected: false
+  cloud_evo2_rerun_authorized: false
+  primary_cp07_splice_variants_allowed: false
+  discordant_candidates_primary_allowed: false
+cp07_patient_gene_aggregation:
+  analysis_unit: patient_gene
+  unique_variant_key: normalized_variant_uid
+  primary_operator: feature_level_maximum
+  feature_level_multiple_instance: true
+  allow_different_index_variant_per_feature: true
+  primary_features:
+    evo2_primary: maximum_prespecified_damaging_direction_evo2_value
+    cadd_primary: maximum_supported_cadd_phred
+    phylop_primary: maximum_exact_base_phylop_among_supported_snvs
+    recurrence_primary: maximum_training_fold_unique_patient_recurrence
+    consequence_primary: maximum_frozen_consequence_severity
+    variant_count: count_unique_variants_in_patient_gene
+  sensitivities:
+    - mean_score
+    - top2_mean_when_at_least_2_variants
+    - sum_score_with_variant_count_adjustment
+    - single_frozen_index_variant
+  single_index_variant_rule:
+    sort:
+      - frozen_consequence_severity_descending
+      - training_fold_evo2_percentile_descending
+      - normalized_variant_uid_ascending
+    outcome_blind: true
+cp07_fold_nested_target:
+  endpoint: absolute_cna_adjusted_expression_standardized_residual
+  adjustment_model: ordinary_least_squares_with_intercept
+  formula: expression ~ gene_level_cna + frozen_technical_covariates
+  split_unit: patient
+  outer_validation: leave_one_patient_out
+  fit_scope: outer_training_patients_only
+  minimum_complete_training_patients: 20
+  low_expression_filter: no_additional_magnitude_threshold
+  required_filters:
+    - finite_nonmissing_expression_and_cna
+    - nonzero_training_expression_variance
+    - full_rank_training_design
+    - nonzero_training_residual_scale
+    - no_unresolved_duplicate_patient_gene_record
+  primary_scale:
+    location: training_residual_mean
+    scale: training_residual_sample_standard_deviation
+  sensitivities:
+    - scale_1_4826_times_training_mad
+    - training_standard_deviation
+    - winsorize_training_residuals_at_1st_99th_percentiles_then_standard_deviation
+  unavailable_status: TARGET_UNAVAILABLE_IN_FOLD
+  unavailable_target_imputation_allowed: false
+cp07_primary_secondary_separation:
+  primary_variant_universe: cp06_primary_nonsplice_snv
+  primary_variant_count: 3793
+  primary_splice_variants_allowed: false
+  splice_exploratory_only_count: 115
+  discordant_secondary_count: 23
+  discordant_set_path: results/tables/cp06_discordant_unique_variants.tsv.gz
+  discordant_set_sha256: b510cd0f1a255fc026060b0f527e90317a45957d83ba9c37ef77e2d55d175736
+  discordant_candidates_may_define_primary_endpoint: false
+  discordant_candidates_may_define_primary_population: false
+  discordant_candidates_may_select_baseline: false
+  discordant_candidates_may_replace_primary_analysis: false
+  discordant_candidates_may_be_outcome_filtered_before_gate_c: false
+required_terminal_decision: PASS_CP07_READY

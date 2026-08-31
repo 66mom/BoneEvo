@@ -1,0 +1,61 @@
+{
+  "internal_stage_labels_removed": true,
+  "numerical_values_changed": false,
+  "schema_version": "boneevo.submission.supplementary-tables.v1",
+  "scope": "publication-facing deterministic transcription of established results",
+  "table_count": 13,
+  "tables": {
+    "Supplementary_Table_S11_bootstrap_and_permutation_draws.tsv.gz": {
+      "bytes": 52761,
+      "sha256": "41b978b6a0aa89bafb019f425b601124179569862cecbc391eabecad2bb5f3c3"
+    },
+    "Supplementary_Table_S12_robustness_summary.tsv": {
+      "bytes": 5031,
+      "sha256": "4af22c7c01aeb8d9a2f25f259358937811db3d75f585f639500d723ab29d3a38"
+    },
+    "Supplementary_Table_S14_criterion_and_unavailable_components.tsv": {
+      "bytes": 3153,
+      "sha256": "c4a589c755f1b9649062c02f96cab87d63448d4fec7bb8a67d363118099ef8b8"
+    },
+    "Supplementary_Table_S15_publication_artifact_checksums.tsv": {
+      "bytes": 2701,
+      "sha256": "e054d5cf8064d3d4621ed95eb0e4ea16720f6bc81feb4123ff3ab065af9c2a5f"
+    },
+    "Supplementary_Table_S1_variant_inclusion_exclusion_ledger.tsv.gz": {
+      "bytes": 46759,
+      "sha256": "0c3d29e9fbe44bee8eaeadbe475d5fe3e066097abd5bdf43c349c14a2343ac06"
+    },
+    "Supplementary_Table_S2_score_schema_data_dictionary.tsv": {
+      "bytes": 5498,
+      "sha256": "8f4167938f91c7561fb0f2a4b666a475d705f9cec950a6c46aeded9ef4117456"
+    },
+    "Supplementary_Table_S3_technical_controls.tsv": {
+      "bytes": 32284,
+      "sha256": "ed714bfb18e7125a67e596434a309af519ae7b351d3715655adc80cb574b43f1"
+    },
+    "Supplementary_Table_S4_nonSNV_context_and_score_validation.tsv.gz": {
+      "bytes": 32937,
+      "sha256": "5bb0c795d5ce1ddc018b853b8f3d0855f0ac20a265f740c55915ef5ce06b0533"
+    },
+    "Supplementary_Table_S5_comparator_source_version_license.tsv": {
+      "bytes": 1752,
+      "sha256": "a56a50559dd49f8a8fdc2456a04c357a04441cf298a39fc70eca99fdd1fdbe12"
+    },
+    "Supplementary_Table_S6_comparator_coverage_and_missingness.tsv": {
+      "bytes": 510,
+      "sha256": "fdcde5b3e60c34e2af03dc53c5dea67b698834be62fa3eb43271c0e7d4a343dd"
+    },
+    "Supplementary_Table_S7_common_subset_rank_correlations.tsv": {
+      "bytes": 11462,
+      "sha256": "208887ee7b7cf4877594ad10284c4e2877a0a5ac3f205ec9fc00b61d0e921eb5"
+    },
+    "Supplementary_Table_S8_top5_top10_matched_null.tsv": {
+      "bytes": 31216,
+      "sha256": "09094f53a9280f0cd792dbfeb30a253178dfb0ef584b9d4c4d9655c3e841e375"
+    },
+    "Supplementary_Table_S9_outcome_independent_discordant_variants.tsv.gz": {
+      "bytes": 908,
+      "sha256": "b510cd0f1a255fc026060b0f527e90317a45957d83ba9c37ef77e2d55d175736"
+    }
+  }
+}

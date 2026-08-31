@@ -1,0 +1,69 @@
+{
+  "schema_version": "boneevo.cp05b.runtime-provenance.v1",
+  "status": "RECORDED_WITH_LIMITATIONS",
+  "scientific_boundary": "CP05B_ONLY_CP06_NOT_STARTED",
+  "source_commit": "18d017655ec0a97396f85bbe940f8d0917e72afe",
+  "model": {
+    "package": "evo2",
+    "package_version": "0.6.0",
+    "name": "evo2_7b",
+    "weight_bytes": 13766621200,
+    "weight_sha256": "c66645929dc1b9c631f5be656da8726f38946315dc9167000a615dd626fcecf4",
+    "wheel_sha256": "9765a9dd80ab6802a2d88f0e334383746d78a651b3d6889a8c62474d3ab565f3",
+    "installed_package_file_count": 17,
+    "installed_package_matches_wheel": true,
+    "installed_package_tree_sha256": "eb3884de849c37edd2d70b02d18a538b35df3ecc4bed8c3d3ff02e34940603d5"
+  },
+  "tokenizer_and_config": {
+    "standalone_artifact": null,
+    "identity_method": "bundled_evo2_package_tree",
+    "covering_sha256": "eb3884de849c37edd2d70b02d18a538b35df3ecc4bed8c3d3ff02e34940603d5",
+    "note": "The run exposed no separate tokenizer/config artifact; its implementation is covered by the verified installed Evo2 package tree and wheel identities."
+  },
+  "runtime": {
+    "python": "3.11.6",
+    "pytorch": "2.6.0+cu124",
+    "cuda_runtime": "12.4",
+    "nvidia_driver": null,
+    "platform": "Linux-6.6.98-38.oc9.x86_64-x86_64-with-glibc2.38",
+    "offline": true,
+    "container_image_digest": null,
+    "container_note": "No container image was used or recorded."
+  },
+  "accelerator": {
+    "gpu_model": "NVIDIA A10",
+    "compute_capability": "8.6",
+    "total_memory_mib": 22515.75
+  },
+  "dependency_locks": {
+    "env/environment.yml": "42ebd89c498c92f2ea6891e2a7e00ebd8948b6798ea6243937aca6adf9886608",
+    "env/requirements-lock.txt": "0fc776d78c9cac303a71b0b412890464428150aa7b8e7c01927377c67ccf3561",
+    "uv.lock": "fb160411166bc7ded0b82a39dc3298ff706432d4b825ca3feab513096870044d"
+  },
+  "runner": {
+    "path": "scripts/run_cp05b_nonsnv.py",
+    "source_commit": "18d017655ec0a97396f85bbe940f8d0917e72afe",
+    "bytes": 21829,
+    "sha256": "2129e0eabe612a4d250bf0de8dd84ae1ff8f0eb8b318f41872a329f51e952bd5"
+  },
+  "scoring": {
+    "context_length": 8192,
+    "event_index0": 4096,
+    "batch_size": 1,
+    "prepend_bos": false,
+    "reduce_method": "mean",
+    "use_kernels": false,
+    "delta": "ALT_MINUS_WT",
+    "orientation_summary": "MEAN_FWD_RC_DELTA"
+  },
+  "run_evidence": {
+    "formal_run_manifest_path": "data/interim/cp05b_nonsnv_formal_v1/remote_results/20260827T021439Z_hai-jf4kgh50_resume/remote_task/runs/cp05b-formal-20260826T145026Z/cp05b_manifest.json",
+    "formal_run_manifest_sha256": "23bc4c8fd763278533668338ea55e117132ac1b41995fefcceee159dac962d46",
+    "formal_result_sha256": "13307f8fc806286c380c500e9042d6989cf480b213f96e57d16b2d51a16f0a6b",
+    "cloud_contract_sha256": "29e7d0e31cca51432673b329479426e28f1161f69e5a4f7e189d4b10714598da"
+  },
+  "limitations": [
+    "The NVIDIA driver version was not captured before the retained instance was shut down.",
+    "No standalone tokenizer/config artifact existed in the recorded run evidence; the verified package-tree hash is the covering identity."
+  ]
+}

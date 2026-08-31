@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use BoneEvo, please cite the associated manuscript and this software release."
+title: "BoneEvo: Evo 2 zero-shot variant prioritization benchmark in osteosarcoma"
+type: software
+version: 1.0.0
+date-released: 2026-08-31
+repository-code: "https://github.com/66mom/BoneEvo"
+authors:
+  - family-names: Yi
+    given-names: Lidan
+    email: happycap@126.com
+  - family-names: Wang
+    given-names: Ziheng
+    email: 695203683@qq.com
+  - family-names: Wang
+    given-names: Yuxin
+    email: 252143423@qq.com
+  - family-names: Guo
+    given-names: Shibing
+    email: gsb20210207@163.com
+  - family-names: Zhao
+    given-names: Wei
+    email: weizhao2026@126.com
+

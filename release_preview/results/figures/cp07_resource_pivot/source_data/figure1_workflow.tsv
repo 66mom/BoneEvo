@@ -1,0 +1,7 @@
+step	stage	count	unit	status
+1	Open TARGET-OS cohort	137	patients with primary occurrences	OPEN_ONLY
+2	Evo2-scored variant resource	4089	unique variants	COMPLETE
+3	Primary SNV population	3793	eligible occurrences	FROZEN
+4	CP07 analysis cohort	65	patients	COMPLETE
+5	Gate C	1	prespecified decision	FAIL_GATE_C
+6	Resource pivot	1	release route	RESOURCE_BENCHMARK_PIVOT

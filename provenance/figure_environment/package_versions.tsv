@@ -1,0 +1,6 @@
+package	version
+R	4.6.1
+ggplot2	4.0.3
+patchwork	1.3.2
+scales	1.4.0
+jsonlite	2.0.0

@@ -1,0 +1,2 @@
+decision	status	gate_c_status	analysis_patients	paired_patient_gene_rows	baseline_mae	extended_mae	delta_mae	bootstrap_ci_lower	bootstrap_ci_upper	ordinary_permutation_p	burden_stratified_permutation_p	candidate_lock_authorized
+CONFIRM_FAIL_GATE_C	RESOURCE_BENCHMARK_PIVOT	FAIL_GATE_C	65	2173	0.5350192737964246	0.5335647406796225	0.0014545331168020707	0.0005231949391311579	0.002453358781102415	0.053946053946053944	0.04595404595404595	false

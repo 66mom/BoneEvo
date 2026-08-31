@@ -1,0 +1,25 @@
+analysis_id	analysis_family	status	required_for_gate_c	analysis_patients	occurrence_rows	paired_patient_gene_rows	delta_mae	bootstrap_ci_lower	bootstrap_ci_upper	direction_positive	direction_stable	empirical_p	gate_threshold_pass	note
+primary	primary	COMPLETE	true	65	3793	2173	0.0014545331168020707	0.0005231949391311579	0.002453358781102415	true	true			Frozen primary analysis
+remove_multi_sample_patients	mandatory_sensitivity	COMPLETE	true	65	3708	2173	0.0014545331168020707	0.0005231949391311579	0.002453358781102415	true	true			
+deterministic_index_sample	mandatory_sensitivity	COMPLETE	true	65	3749	2173	0.0014545331168020707	0.0005231949391311579	0.002453358781102415	true	true			
+remove_tp53_rb1	mandatory_sensitivity	COMPLETE	true	65	3767	2160	-0.003137750469684675	-0.004343865930738355	-0.0018028285757489095	false	false			
+strand_concordant_only	mandatory_sensitivity	COMPLETE	true	65	3337	1900	4.399910680317683e-05	-0.00011571686465194966	0.0002160104717043851	true	true			
+forward_only_evo2	mandatory_sensitivity	COMPLETE	true	65	3793	2173	0.0003327561608726276	0.00018133583197890197	0.0004815892458383773	true	true			
+reverse_complement_only_evo2	mandatory_sensitivity	COMPLETE	true	65	3793	2173	-0.0010614941298339308	-0.0028293329534090743	0.000674023620897278	false	false			
+mean_evo2_percentile	mandatory_sensitivity	COMPLETE	true	65	3793	2173	0.00149700398846185	0.0006157671204270288	0.0024533379823384453	true	true			
+top_two_evo2_percentile_sum_zero_padded	mandatory_sensitivity	COMPLETE	true	65	3793	2173	0.0010850904755409158	0.00010050320489273052	0.0021150510361895645	true	true			
+remove_ultra_large_genes	mandatory_sensitivity	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	true								false		false	No frozen hashed ultra-large-gene list exists in the repository; post-outcome definition prohibited.
+gene_length_mutation_opportunity_control	mandatory_sensitivity	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	true								false		false	No frozen versioned/hash-locked gene-length or mutation-opportunity annotation exists; post-outcome acquisition prohibited.
+leave_one_patient_out_influence	influence	COMPLETE	true	65		2173	0.001133804036492375			true	true			delta_mae is the minimum across all leave-one-patient-out summaries
+leave_one_gene_out_influence	influence	COMPLETE	true	65		1949	0.001133804036492375			true	true			delta_mae is the minimum across all leave-one-gene-out summaries; stricter than highlighted genes only
+variant_class_intronic_snv	variant_class_direction	COMPLETE	false	61	319	220	0.00018801767677651334	-0.002556824803674809	0.0028816873853369945	true	true			Directional class sensitivity only; no frozen class-specific permutation/FDR rule permits confirmatory class inference.
+variant_class_missense_snv	variant_class_direction	COMPLETE	false	65	2205	1197	0.012950218423078775	0.009228462141523477	0.017120218551228663	true	true			Directional class sensitivity only; no frozen class-specific permutation/FDR rule permits confirmatory class inference.
+variant_class_ncrna_snv	variant_class_direction	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	false											Class direction unavailable under the frozen pipeline: OUTER_FOLD_HAS_NO_ELIGIBLE_ROWS
+variant_class_nonsense_snv	variant_class_direction	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	false											Class direction unavailable under the frozen pipeline: OUTER_FOLD_HAS_NO_ELIGIBLE_ROWS
+variant_class_start_stop_altered_snv	variant_class_direction	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	false											Class direction unavailable under the frozen pipeline: analysis_patients_below_frozen_minimum
+variant_class_synonymous_snv	variant_class_direction	COMPLETE	false	63	720	424	-0.0013117329883087254	-0.003640555874278233	0.00045373148290388476	false	false			Directional class sensitivity only; no frozen class-specific permutation/FDR rule permits confirmatory class inference.
+variant_class_upstream_downstream_snv	variant_class_direction	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	false											Class direction unavailable under the frozen pipeline: INNER_FOLD_HAS_NO_ELIGIBLE_ROWS
+variant_class_utr_snv	variant_class_direction	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	false											Class direction unavailable under the frozen pipeline: OUTER_FOLD_HAS_NO_ELIGIBLE_ROWS
+prespecified_variant_class_stable_effect	gate_c_component	UNAVAILABLE_FROZEN_DEFINITION_OR_DATA	true								false		false	Class directions were computed where possible, but no pre-outcome class-specific permutation/FDR calibration was frozen; confirmatory class-effect criterion is not evaluable.
+ordinary_patient_label_permutation	permutation	COMPLETE	true	65	3793	1000	0.0014545331168020707			true	false	0.053946053946053944	false	Frozen add-one one-sided empirical p-value
+burden_stratified_patient_label_permutation	permutation	COMPLETE	true	65	3793	1000	0.0014545331168020707			true	true	0.04595404595404595	true	Frozen add-one one-sided empirical p-value

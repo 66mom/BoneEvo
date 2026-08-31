@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boneevo-openonly"
+version = "0.1.0"
+description = "Open-only BoneEvo data acquisition and audit workflow"
+requires-python = ">=3.12"
+dependencies = ["PyYAML==6.0.2"]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.1"]
+analysis = ["numpy==2.5.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+pythonpath = [".", "src"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

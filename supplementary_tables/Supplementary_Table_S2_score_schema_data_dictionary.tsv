@@ -1,0 +1,31 @@
+table_name	column_name	data_type	nullable	unit_or_format	description	source
+nonsnv_variant_scores.tsv.gz	variant_uid	string	false	GRCh38.d1.vd1:<chrom>:<pos1>:<ref>:<alt>	Predefined normalized variant identifier.	Initial preprocessing normalized variant ledger
+nonsnv_variant_scores.tsv.gz	panel_id	string	false	N + 32 hexadecimal characters	Opaque one-to-one cloud panel identifier; contains no biological label.	Non-SNV scoring preparation
+nonsnv_variant_scores.tsv.gz	chrom	string	false	GRCh38 chromosome label without chr prefix	Predefined chromosome.	Initial preprocessing normalized variant ledger
+nonsnv_variant_scores.tsv.gz	pos1	integer	false	1-based genomic coordinate	Position of the first REF base on GRCh38.d1.vd1.	Initial preprocessing normalized variant ledger
+nonsnv_variant_scores.tsv.gz	ref	string	false	uppercase DNA allele	Reference allele verified against the predefined GRCh38 FASTA.	Initial preprocessing normalized variant ledger
+nonsnv_variant_scores.tsv.gz	alt	string	false	uppercase DNA allele	Alternate allele in normalized representation.	Initial preprocessing normalized variant ledger
+nonsnv_variant_scores.tsv.gz	event_class	category	false	DEL|INS|MNV	Length-change class; the single equal-length ONP is represented as MNV.	Non-SNV scoring preparation
+nonsnv_variant_scores.tsv.gz	length_bin	category	false	predefined categorical bin	Predefined event-length stratum used for descriptive stratification.	Non-SNV scoring preparation
+nonsnv_variant_scores.tsv.gz	consequence_group	category	false	FRAMESHIFT|INFRAME|NONSENSE|SPLICE|OTHER	Predefined consequence grouping; OTHER is heterogeneous and not confirmatory.	Non-SNV scoring preparation
+nonsnv_variant_scores.tsv.gz	occurrence_count	integer	false	rows	Number of admitted source mutation occurrences for the normalized variant.	Initial preprocessing occurrence ledger
+nonsnv_variant_scores.tsv.gz	patient_count	integer	false	unique patients	Number of unique predefined patients carrying the variant.	Initial preprocessing occurrence ledger
+nonsnv_variant_scores.tsv.gz	sample_count	integer	false	unique samples	Number of unique admitted mutation samples carrying the variant.	Initial preprocessing occurrence ledger
+nonsnv_variant_scores.tsv.gz	is_canary	boolean	false	true|false	Whether the variant belonged to the prespecified 30-variant canary set.	Non-SNV scoring preparation
+nonsnv_variant_scores.tsv.gz	delta_fwd	float64	false	mean log-likelihood difference	ALT minus WT mean Evo2 log-likelihood on the forward 8192-nt context.	Non-SNV scoring formal cloud run
+nonsnv_variant_scores.tsv.gz	delta_rc	float64	false	mean log-likelihood difference	ALT minus WT mean Evo2 log-likelihood on the exact reverse-complement context.	Non-SNV scoring formal cloud run
+nonsnv_variant_scores.tsv.gz	mean_delta	float64	false	mean log-likelihood difference	Arithmetic mean of delta_fwd and delta_rc.	Non-SNV scoring finalization
+nonsnv_variant_scores.tsv.gz	disruption_score	float64	false	negated mean log-likelihood difference	Negative mean_delta; larger positive values indicate stronger model-derived disruption under this convention.	Non-SNV scoring finalization
+nonsnv_variant_scores.tsv.gz	strand_difference	float64	false	mean log-likelihood difference	delta_fwd minus delta_rc; retained to expose strand discordance.	Non-SNV scoring finalization
+nonsnv_variant_scores.tsv.gz	status	category	false	PASS	Terminal Non-SNV scoring scoring status.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	occurrence_id	string	false	BEO + zero-padded integer	Stable local occurrence identifier; one admitted mutation row.	Initial preprocessing occurrence ledger
+nonsnv_occurrence_scores.tsv.gz	patient_id	string	false	predefined official identifier	Official predefined patient identifier; not an independent observation when repeated.	Initial preprocessing occurrence ledger
+nonsnv_occurrence_scores.tsv.gz	sample_id	string	false	predefined official identifier	Official predefined mutation sample identifier.	Initial preprocessing occurrence ledger
+nonsnv_occurrence_scores.tsv.gz	variant_uid	string	false	GRCh38.d1.vd1:<chrom>:<pos1>:<ref>:<alt>	Normalized variant joined one-to-one to the variant score table.	Initial preprocessing normalized variant ledger
+nonsnv_occurrence_scores.tsv.gz	panel_id	string	false	N + 32 hexadecimal characters	Opaque panel identifier inherited from the unique variant mapping.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	event_class	category	false	DEL|INS|MNV	Variant event class inherited from the variant score table.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	consequence_group	category	false	FRAMESHIFT|INFRAME|NONSENSE|SPLICE|OTHER	Predefined consequence grouping inherited from the variant score table.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	disruption_score	float64	false	negated mean log-likelihood difference	Variant-level disruption score repeated only to support occurrence joins; not an independent rescore.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	delta_fwd	float64	false	mean log-likelihood difference	Variant-level forward delta repeated for the occurrence.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	delta_rc	float64	false	mean log-likelihood difference	Variant-level reverse-complement delta repeated for the occurrence.	Non-SNV scoring finalization
+nonsnv_occurrence_scores.tsv.gz	status	category	false	PASS	Terminal joined occurrence status.	Non-SNV scoring finalization

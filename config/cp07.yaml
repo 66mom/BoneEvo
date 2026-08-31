@@ -1,0 +1,102 @@
+schema_version: boneevo.cp07.incremental-value-config.v1
+freeze_date: "2026-08-27"
+genome_build: GRCh38.d1.vd1
+analysis_seed: 20260820
+input_provenance: "BoneEvo CP07 frozen open TARGET-OS molecular inputs plus committed CP06 PASS_CP07_READY artifacts"
+
+source_files:
+  rna_tpm: data/raw_open/cbioportal/os_target_gdc/data_mrna_seq_tpm.txt
+  gene_level_cna: data/raw_open/cbioportal/os_target_gdc/data_cna.txt
+  clinical_sample: data/raw_open/cbioportal/os_target_gdc/data_clinical_sample.txt
+  mutations: data/raw_open/cbioportal/os_target_gdc/data_mutations.txt
+  patient_sample_mapping: results/tables/cp05_5_patient_sample_mapping.tsv
+  patient_variant_union: results/tables/cp05_5_patient_variant_union.tsv.gz
+  variant_membership: results/tables/cp06_variant_set_membership.tsv.gz
+  predictor_matrix: results/tables/variant_predictor_matrix.tsv.gz
+  target_source_audit: data/manifests/cp01_target_audit.json
+  cp06_final_acceptance: reports/checkpoints/CP06_reconciliation/final_acceptance_manifest.json
+  aggregation_rule: data/manifests/cp07_patient_gene_aggregation_rule.json
+  primary_secondary_rule: data/manifests/cp07_primary_secondary_separation.json
+
+population:
+  primary_membership_flag: cp06_primary_nonsplice_snv
+  primary_variant_count: 3793
+  splice_primary_allowed: false
+  non_snv_pooled_with_snv: false
+  analysis_unit: patient_gene
+
+target:
+  expression_scale: log2_tpm_plus_1
+  endpoint: absolute_standardized_cna_adjusted_expression_residual
+  residualization: per_gene_outer_training_only_ols_with_intercept
+  technical_covariates: []
+  technical_covariate_reason: no_documented_rna_batch_or_acquisition_covariate_in_frozen_input_dictionary
+  min_complete_training_patients: 20
+  require_nonzero_expression_variance: true
+  require_full_rank_design: true
+  require_nonzero_residual_scale: true
+  unresolved_duplicate_patient_gene_allowed: false
+  target_imputation_allowed: false
+
+features:
+  primary_evo2: training_fold_within_class_empirical_percentile
+  patient_gene_aggregation: feature_level_maximum
+  continuous_scaling: training_fold_only
+  missing_comparator_imputation_allowed: false
+  baseline:
+    - consequence_severity
+    - cadd_phred
+    - phylop100way
+    - training_fold_unique_patient_recurrence
+    - log1p_patient_mutation_burden
+    - gene_level_cna
+
+model:
+  family: ridge_regression
+  penalties: [0.01, 0.1, 1.0, 10.0, 100.0]
+  outer_validation: leave_one_patient_out
+  inner_validation: patient_grouped
+  inner_folds: 5
+  inner_fold_assignment: seeded_sha256_patient_balanced_round_robin
+  inner_selection_metric: patient_weighted_mae
+  penalty_tie_break: largest_penalty
+  primary_metric: patient_weighted_delta_mae
+  bootstrap_repetitions: 2000
+  bootstrap_confidence_level: 0.95
+  bootstrap_gate: percentile_interval_lower_bound_gt_zero
+  permutation_repetitions: 1000
+  permutation_tail: one_sided_null_delta_mae_greater_than_or_equal_observed
+  permutation_gate: add_one_empirical_p_lte_0_05
+  random_row_split_allowed: false
+
+evaluation:
+  bootstrap_rng: numpy_pcg64_seedsequence_20260820_7000
+  bootstrap_unit: patient
+  bootstrap_statistic: mean_of_within_patient_mae_baseline_minus_extended
+  bootstrap_percentile_bounds: [0.025, 0.975]
+  ordinary_permutation_repetitions: 1000
+  burden_stratified_permutation_repetitions: 1000
+  permutation_rng: numpy_pcg64_seedsequence_analysis_seed_7001_mode_repetition
+  permutation_unit: complete_mutation_profile_patient_label
+  permutation_operation: one_to_one_reassignment_of_occurrence_patient_ids_to_analysis_patient_ids
+  permutation_fixed_data:
+    - rna_patient_labels_and_values
+    - cna_patient_labels_and_values
+    - variant_predictor_values
+    - analysis_patient_set
+    - inner_and_outer_fold_assignment_rule
+  permutation_profile_fields:
+    - all_variant_occurrences
+    - multiple_mutation_samples_for_patient
+  ordinary_permutation_strata: all_analysis_patients
+  burden_stratified_permutation_strata: four_contiguous_equal_count_blocks_after_sort_by_unique_variant_burden_then_patient_id
+  null_statistic: patient_weighted_delta_mae
+  empirical_p_correction: add_one
+  empirical_p_tail: null_delta_mae_greater_than_or_equal_observed
+
+claims:
+  clinical_prediction: false
+  causal_mechanism: false
+  pathogenicity: false
+  treatment_selection: false
+  survival_modelling: false
