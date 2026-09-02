@@ -1,20 +1,24 @@
 # BoneEvo
 
 BoneEvo is the public analysis and figure-reproduction repository for the study
-**“Benchmarking Evo 2 zero-shot variant prioritization in osteosarcoma using open genomic and transcriptomic data.”**
+**“Benchmarking Evo 2 zero-shot variant scores and downstream molecular prediction in osteosarcoma.”**
 
 The study evaluated strand-aware Evo 2 zero-shot scores across 4,089 variants
-from the open TARGET osteosarcoma resource. Evo 2 produced stable, partially
-distinct rankings, but its addition to a conventional molecular baseline did
-not meet the predefined primary incremental-value criterion (ordinary
-patient-label permutation P = 0.0539). This repository supports transparent
-reproduction of that benchmark; it is not a clinical decision-support tool.
+from the open TARGET osteosarcoma resource. Evo 2 produced technically stable,
+partially distinct rankings. A fully cross-fitted corrective patient-level
+analysis found only a 0.0003303 reduction in mean absolute error, with a 95%
+patient-bootstrap interval spanning zero and profile-exchange tail fractions
+of 0.108 and 0.145. Incremental predictive value was therefore not established.
+This repository supports transparent reproduction of the benchmark; it is not
+a clinical decision-support tool.
 
 ## Contents
 
 - `src/boneevo_openonly/`: patient-level evaluation modules.
 - `scripts/`: primary, permutation, robustness, table, and figure workflows.
 - `config/cp07.yaml`: analysis configuration and decision rules.
+- `config/cp07r_corrective.yaml`: concise specification of the corrective analysis.
+- `results/corrective/`: deidentified aggregate corrected results.
 - `release_preview/results/figures/cp07_resource_pivot/source_data/`: sanitized aggregate source tables for Main Figures 1-4 and 6, plus the non-patient-level components of Figure 5.
 - `supplementary_tables/`: publication-facing tables that do not contain patient-level derived records; patient-level Tables S10 and S13 remain available through the journal review process.
 - `figures/`: rendered main and supplementary figures.
@@ -39,8 +43,8 @@ source tables with:
 Rscript scripts/plot_cp07_resource_figures.R release_preview
 ```
 
-The script leaves the distributed Figure 5 image unchanged because the
-patient-level error table is not included in the public repository. The
+The script leaves the distributed Figures 5 and 6 unchanged because their
+patient-level source tables are not included in the public repository. The
 supplementary figure workflow and non-patient-level machine-readable tables are
 included for inspection and extension. Re-running the full patient-level model comparison
 requires reacquisition of the cited TARGET-OS and comparator sources and the
@@ -51,8 +55,9 @@ authorized Evo 2 checkpoint; those third-party payloads are not redistributed.
 This release contains no controlled GDC data, raw reads, direct patient or
 sample identifiers, patient/sample mapping keys, credentials, Evo 2 model
 weights, 8,192-nucleotide model-scoring contexts, or patient-level derived
-performance and influence rows. Figure 5 is distributed only as a rendered
-aggregate visualization.
+performance and influence rows. Corrective Figures 5 and 6 are distributed only
+as rendered aggregate visualizations, with aggregate numerical summaries under
+`results/corrective/`.
 
 ## Licensing
 

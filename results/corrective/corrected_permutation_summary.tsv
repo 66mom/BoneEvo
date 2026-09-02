@@ -1,0 +1,3 @@
+analysis	completed_permutations	maximum_permutations	exceedances	add_one_one_sided_tail_fraction	paired_record_minimum	paired_record_maximum
+Fixed evaluation universe	4700	10000	505	0.1076366730482876	2173	2173
+Complete analysis pipeline	3500	10000	508	0.14538703227649244	2170	2175

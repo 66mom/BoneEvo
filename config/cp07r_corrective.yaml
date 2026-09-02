@@ -1,0 +1,30 @@
+analysis: cp07r_corrective
+role: post_hoc_integrity_correction
+patients: 65
+outer_split: leave_one_patient_out
+target_construction:
+  training_patients_only: true
+  inner_validation_target_exclusion: true
+preprocessing:
+  scaling: patient_equal_training_only
+  ridge_weighting: patient_equal
+model_arms:
+  baseline:
+    - copy_number
+    - rna_abundance
+    - patient_gene_variant_count
+  extended:
+    - copy_number
+    - rna_abundance
+    - patient_gene_variant_count
+    - evo2_gene_score
+primary_metric: patient_equal_mean_absolute_error
+uncertainty:
+  patient_cluster_bootstrap_repetitions: 2000
+null_analyses:
+  - fixed_evaluation_universe
+  - complete_analysis_pipeline
+permutation:
+  maximum_repetitions: 10000
+  sequential_stop_exceedances: 500
+  tail: one_sided_add_one

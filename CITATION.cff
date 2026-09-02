@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use BoneEvo, please cite the associated manuscript and this software release."
-title: "BoneEvo: Evo 2 zero-shot variant prioritization benchmark in osteosarcoma"
+title: "BoneEvo: Evo 2 zero-shot variant-score benchmark and corrected downstream analysis in osteosarcoma"
 type: software
-version: 1.0.0
-date-released: 2026-08-31
+version: 1.1.0
+date-released: 2026-09-02
 repository-code: "https://github.com/66mom/BoneEvo"
 authors:
   - family-names: Yi
@@ -21,4 +21,3 @@ authors:
   - family-names: Zhao
     given-names: Wei
     email: weizhao2026@126.com
-

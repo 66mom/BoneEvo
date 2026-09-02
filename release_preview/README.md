@@ -1,6 +1,6 @@
 # BoneEvo public figure-source release
 
-This directory contains sanitized aggregate source tables released with BoneEvo v1.0.0 for reproduction of Main Figures 1-4 and 6 and the non-patient-level components of Figure 5.
+This directory contains sanitized aggregate source tables first released with BoneEvo v1.0.0 for reproduction of Main Figures 1-4 and the non-patient-level components of the historical Figures 5 and 6. BoneEvo v1.1.0 adds corrected rendered Figures 5 and 6 plus aggregate numerical summaries under `results/corrective/`.
 
 The sixteen files under `results/figures/cp07_resource_pivot/source_data/` let a reviewer regenerate Main Figures 1-4 and 6 with:
 
